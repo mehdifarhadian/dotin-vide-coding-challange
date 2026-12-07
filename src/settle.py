@@ -117,3 +117,30 @@ def settle(feed):
         "rejected": rejected,
         "totals": totals,
     }
+
+
+def _civil_from_days(z):
+    z += 719468
+    era = (z if z >= 0 else z - 146096) // 146097
+    doe = z - era * 146097
+    yoe = (doe - doe // 1460 + doe // 36524 - doe // 146096) // 365
+    y = yoe + era * 400
+    doy = doe - (365 * yoe + yoe // 4 - yoe // 100)
+    mp = (5 * doy + 2) // 153
+    d = doy - (153 * mp + 2) // 5 + 1
+    m = mp + (3 if mp < 10 else -9)
+    return y + (m <= 2), m, d
+
+
+def daily_purchase_volume(feed, result):
+    """Applied purchase amount per Tehran-local day (UTC+03:30). Page-only data."""
+    applied = {a["txId"] for a in result["applied"] if a["type"] == "purchase"}
+    seen, days = set(), {}
+    for tx in sorted(feed["txs"], key=lambda t: (to_instant(t["at"]), t["txId"])):
+        if tx["txId"] in seen:
+            continue
+        seen.add(tx["txId"])
+        if tx["txId"] in applied:
+            day = (to_instant(tx["at"]) + 12600) // 86400
+            days[day] = days.get(day, 0) + tx["amount"]
+    return [("%04d-%02d-%02d" % _civil_from_days(d), v) for d, v in sorted(days.items())]

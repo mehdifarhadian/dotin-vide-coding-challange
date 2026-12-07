@@ -44,7 +44,7 @@ def fa(n):
     return ("-" if n < 0 else "") + s
 
 
-def render(result, tx_count):
+def render(result, tx_count, daily=()):
     totals, fees = result["totals"], result["fees"]
     rej = result["rejected"]
     counts = {r: 0 for r in REASONS}
@@ -82,6 +82,18 @@ def render(result, tx_count):
         f'<span class="n" data-k="reason.{r}" data-v="{counts[r]}">{fa(counts[r])}</span></li>'
         for r in REASONS
     )
+
+    chart = ""
+    if daily:
+        top = max(v for _, v in daily)
+        bars = "".join(
+            f'<li><span class="day" dir="ltr">{d}</span>'
+            f'<span class="bar"><i style="width:{max(v * 100 // top, 1)}%"></i></span>'
+            f'<span class="amt">{fa(v)}</span></li>'
+            for d, v in daily
+        )
+        chart = (f'<section><h2>حجم خرید روزانه</h2><ul class="daily">{bars}</ul>'
+                 '<p class="hint">روز به وقت تهران (۰۳:۳۰+) و فقط خریدهای اعمال‌شده</p></section>')
 
     if tx_count == 0:
         rej_html = '<p class="note" data-k="empty">تراکنشی وجود ندارد.</p>'
@@ -139,6 +151,13 @@ td.num{{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}}.s
 .badge.duplicate,.badge.conflict{{background:rgba(138,90,0,.18);color:var(--ref)}}
 .badge.insufficient_funds,.badge.refund_exceeds,.badge.out_of_window{{background:rgba(179,38,30,.15);color:var(--bad)}}
 .badge.unknown_account,.badge.unknown_original,.badge.invalid_amount{{background:rgba(29,95,168,.16);color:var(--buy)}}
+.daily{{list-style:none;margin:0;padding:.4rem .9rem;background:var(--panel);border:1px solid var(--line);border-radius:10px}}
+.daily li{{display:flex;align-items:center;gap:.8rem;padding:.3rem 0}}
+.daily .day{{font-family:ui-monospace,Consolas,monospace;min-width:6.5rem;color:var(--mute);text-align:right}}
+.daily .bar{{flex:1;background:var(--line);border-radius:6px;height:.9rem;overflow:hidden}}
+.daily .bar i{{display:block;height:100%;background:var(--buy);border-radius:6px}}
+.daily .amt{{min-width:6rem;text-align:left;font-variant-numeric:tabular-nums}}
+.hint{{color:var(--mute);font-size:.85rem;margin:.4rem 0 0}}
 .note{{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:1rem;text-align:center;color:var(--mute)}}
 </style>
 </head>
@@ -150,6 +169,7 @@ td.num{{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}}.s
 <section><h2>حساب‌ها</h2>
 <div class="tablewrap"><table><thead><tr><th>حساب</th><th>موجودی اول</th><th>تغییر خالص</th><th>موجودی نهایی</th><th>کارمزد پرداخت‌شده</th></tr></thead>
 <tbody>{rows}</tbody></table></div></section>
+{chart}
 <section><h2>دلایل رد</h2><ul class="chips">{chips}</ul></section>
 <section><h2>فهرست ردشده‌ها</h2>{rej_html}</section>
 </main>

@@ -10,6 +10,7 @@ Run: `bash run.sh /abs/feed.json /abs/outdir` -> writes `result.json` and `index
 - First version of a txId is the original even if rejected; later copies are
   `duplicate` (same type/accountId/amount/originalTxId) or `conflict`, never applied.
 - Check order: dup/conflict, unknown_account, invalid_amount, then topup/purchase/refund rules.
+- Refund order: unknown_original, out_of_window (only if `refundWindowDays` is present: refund instant - purchase instant > days*86400 s), refund_exceeds.
 - Rejected rows change nothing. Fees are never refunded.
 - `result.json` has exactly the five keys accounts/fees/applied/rejected/totals; `accounts` sorted by accountId (ordinal).
 - `index.html` is static (no JS, no network), with `data-k`/`data-v` (English digits) and `data-account` rows,

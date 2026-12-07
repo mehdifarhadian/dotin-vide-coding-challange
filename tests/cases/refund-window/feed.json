@@ -1,0 +1,75 @@
+{
+ "feeBps": 150,
+ "feeRounding": 100,
+ "refundWindowDays": 30,
+ "accounts": [
+  {
+   "accountId": "A",
+   "openingBalance": 1000000
+  }
+ ],
+ "txs": [
+  {
+   "txId": "P",
+   "type": "purchase",
+   "accountId": "A",
+   "amount": 100000,
+   "at": "2026-04-02T09:00:00+03:30"
+  },
+  {
+   "txId": "Q",
+   "type": "purchase",
+   "accountId": "A",
+   "amount": 50000,
+   "at": "2026-04-02T12:15:00Z"
+  },
+  {
+   "txId": "W1",
+   "type": "refund",
+   "accountId": "A",
+   "amount": 10000,
+   "at": "2026-05-02T09:00:00+03:30",
+   "originalTxId": "P"
+  },
+  {
+   "txId": "W2",
+   "type": "refund",
+   "accountId": "A",
+   "amount": 10000,
+   "at": "2026-05-02T09:00:01+03:30",
+   "originalTxId": "P"
+  },
+  {
+   "txId": "W3",
+   "type": "refund",
+   "accountId": "A",
+   "amount": 95000,
+   "at": "2026-05-02T09:00:00+03:30",
+   "originalTxId": "P"
+  },
+  {
+   "txId": "W4",
+   "type": "refund",
+   "accountId": "A",
+   "amount": 95000,
+   "at": "2026-05-03T08:00:00+03:30",
+   "originalTxId": "P"
+  },
+  {
+   "txId": "X1",
+   "type": "refund",
+   "accountId": "A",
+   "amount": 50000,
+   "at": "2026-05-02T15:45:00+03:30",
+   "originalTxId": "Q"
+  },
+  {
+   "txId": "X2",
+   "type": "refund",
+   "accountId": "A",
+   "amount": 1,
+   "at": "2026-05-02T15:45:00+03:30",
+   "originalTxId": "Q"
+  }
+ ]
+}

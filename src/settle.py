@@ -42,7 +42,8 @@ def settle(feed):
     order = sorted(feed["txs"], key=lambda t: (to_instant(t["at"]), t["txId"]))
 
     first_seen = {}      # txId -> original row (even if it was rejected)
-    purchases = {}       # txId -> [accountId, amount, refunded_so_far]
+    purchases = {}       # txId -> [accountId, amount, refunded_so_far, instant]
+    window = feed.get("refundWindowDays")  # phase 2: optional, 1..365
     applied, rejected = [], []
     totals = {"topup": 0, "purchase": 0, "refund": 0}
 
@@ -79,11 +80,14 @@ def settle(feed):
                 continue
             balances[acc] -= amount + fee
             fees_paid[acc] += fee
-            purchases[tid] = [acc, amount, 0]
+            purchases[tid] = [acc, amount, 0, to_instant(tx["at"])]
         else:  # refund
             p = purchases.get(tx.get("originalTxId"))
             if p is None or p[0] != acc:
                 reject(tx, "unknown_original")
+                continue
+            if window is not None and to_instant(tx["at"]) - p[3] > window * 86400:
+                reject(tx, "out_of_window")
                 continue
             if amount > p[1] - p[2]:
                 reject(tx, "refund_exceeds")

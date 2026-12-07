@@ -7,16 +7,16 @@ _FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 
 
 def _font_face():
-    """Embed Vazirmatn (OFL) as data URIs so the page works offline."""
+    """Embed the page font as data URIs so the page works offline."""
     out = []
     for weight in (400, 700):
         try:
-            with open(os.path.join(_FONT_DIR, f"vazirmatn-{weight}.woff2"), "rb") as f:
+            with open(os.path.join(_FONT_DIR, f"font-{weight}.woff2"), "rb") as f:
                 b64 = base64.b64encode(f.read()).decode("ascii")
         except OSError:
             continue  # fall back to system fonts
         out.append(
-            "@font-face{font-family:Vazirmatn;font-weight:%d;font-display:swap;"
+            "@font-face{font-family:PageFont;font-weight:%d;font-display:swap;"
             "src:url(data:font/woff2;base64,%s) format('woff2')}" % (weight, b64)
         )
     return "".join(out)
@@ -119,7 +119,7 @@ def render(result, tx_count, daily=()):
 *{{box-sizing:border-box;caret-color:transparent;-webkit-tap-highlight-color:transparent}}
 :root{{color-scheme:light}}
 *:focus{{outline:none}}
-body{{margin:0;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}}
+body{{margin:0;font-family:PageFont,Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}}
 main{{max-width:60rem;margin:0 auto;padding:1.5rem 1rem 3rem}}
 h1{{margin:0 0 .25rem;color:var(--brand);font-size:1.7rem}}
 .sub{{color:var(--mute);margin:0 0 1.5rem}}

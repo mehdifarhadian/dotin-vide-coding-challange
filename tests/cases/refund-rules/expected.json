@@ -1,0 +1,92 @@
+{
+ "accounts": [
+  {
+   "accountId": "A",
+   "openingBalance": 0,
+   "balance": 986500,
+   "feesPaid": 13500
+  },
+  {
+   "accountId": "B",
+   "openingBalance": 100000,
+   "balance": 100000,
+   "feesPaid": 0
+  }
+ ],
+ "fees": {
+  "collected": 13500
+ },
+ "applied": [
+  {
+   "txId": "T1",
+   "type": "topup",
+   "amount": 1000000,
+   "fee": 0
+  },
+  {
+   "txId": "PU",
+   "type": "purchase",
+   "amount": 500000,
+   "fee": 7500
+  },
+  {
+   "txId": "R1",
+   "type": "refund",
+   "amount": 300000,
+   "fee": 0
+  },
+  {
+   "txId": "R2",
+   "type": "refund",
+   "amount": 200000,
+   "fee": 0
+  },
+  {
+   "txId": "PV",
+   "type": "purchase",
+   "amount": 400000,
+   "fee": 6000
+  },
+  {
+   "txId": "R8",
+   "type": "refund",
+   "amount": 400000,
+   "fee": 0
+  }
+ ],
+ "rejected": [
+  {
+   "txId": "EARLY",
+   "reason": "unknown_original"
+  },
+  {
+   "txId": "R3",
+   "reason": "refund_exceeds"
+  },
+  {
+   "txId": "R4",
+   "reason": "unknown_original"
+  },
+  {
+   "txId": "R5",
+   "reason": "unknown_original"
+  },
+  {
+   "txId": "R6",
+   "reason": "unknown_original"
+  },
+  {
+   "txId": "R7",
+   "reason": "refund_exceeds"
+  },
+  {
+   "txId": "R10",
+   "reason": "unknown_original"
+  }
+ ],
+ "totals": {
+  "topup": 1000000,
+  "purchase": 900000,
+  "refund": 900000
+ }
+}

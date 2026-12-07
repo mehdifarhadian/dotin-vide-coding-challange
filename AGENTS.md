@@ -17,5 +17,6 @@ Run: `bash run.sh /abs/feed.json /abs/outdir` -> writes `result.json` and `index
   each rejected txId next to its Persian reason label.
 
 ## Verify after every change
+- `bash test.sh` (samples + tests/cases exact compare, then random cross-check against an independent reference).
 - `python3 selfcheck.py` (checks samples, `tests/cases/*`, HTML contract).
 - `expected.json` files in `tests/cases` are hand-computed: never regenerate them from the program output.
